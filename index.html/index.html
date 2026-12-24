@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trải Nghiệm Nội Thất Limousine 360°</title>
+  <!-- Nhúng thư viện Pannellum.js qua CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+    body, html { width: 100%; height: 100%; overflow: hidden; background: #000; }
+    #panorama { width: 100%; height: 100vh; }
+
+    /* Thanh chọn ghế / Mini-map ở góc dưới */
+    .minimap {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: rgba(15, 15, 15, 0.8); backdrop-filter: blur(8px);
+      padding: 10px 16px; border-radius: 30px; border: 1px solid rgba(255,255,255,0.2);
+      display: flex; gap: 10px; z-index: 10;
+    }
+    .minimap button {
+      background: transparent; color: #ddd; border: 1px solid rgba(255,255,255,0.3);
+      padding: 8px 14px; border-radius: 20px; cursor: pointer; font-size: 13px; transition: 0.2s;
+    }
+    .minimap button.active, .minimap button:hover {
+      background: #d4af37; color: #000; border-color: #d4af37; font-weight: bold;
+    }
+
+    /* Popup hiển thị video tiện ích / thông số */
+    .modal {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+      z-index: 100; justify-content: center; align-items: center; padding: 20px;
+    }
+    .modal-content {
+      background: #1a1a1a; color: #fff; max-width: 650px; width: 100%;
+      border-radius: 12px; overflow: hidden; border: 1px solid #333; position: relative;
+    }
+    .modal-header {
+      padding: 14px 20px; display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid #333;
+    }
+    .close-btn {
+      background: none; border: none; color: #fff; font-size: 24px; cursor: pointer;
+    }
+    .modal-body { padding: 16px 20px; }
+    .modal-body video { width: 100%; border-radius: 8px; margin-bottom: 12px; }
+    .modal-body p { font-size: 14px; line-height: 1.5; color: #ccc; }
+  </style>
+</head>
+<body>
+
+  <!-- Khung hiển thị 360 độ -->
+  <div id="panorama"></div>
+
+  <!-- Mini-map chuyển vị trí ghế -->
+  <div class="minimap">
+    <button id="btn-driver" onclick="switchScene('driver')">Khoang lái</button>
+    <button id="btn-vip1" class="active" onclick="switchScene('vip1')">Ghế VIP 1</button>
+    <button id="btn-vip2" onclick="switchScene('vip2')">Ghế VIP 2</button>
+    <button id="btn-rear" onclick="switchScene('rear')">Băng sau</button>
+  </div>
+
+  <!-- Popup phát clip tiện ích từ Google Flow -->
+  <div id="infoModal" class="modal" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 id="modalTitle">Tiện ích nội thất</h3>
+        <button class="close-btn" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <video id="modalVideo" controls autoplay loop playsinline></video>
+        <p id="modalDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const viewer = pannellum.viewer('panorama', {
+      default: {
+        firstScene: "vip1",
+        autoLoad: true,
+        sceneFadeDuration: 800
+      },
+      scenes: {
+        driver: {
+          title: "Khoang Lái",
+          type: "equirectangular",
+          panorama: "images/driver.webp",
+          hotSpots: [
+            { pitch: -5, yaw: 180, type: "scene", text: "Ra khoang Ghế VIP 1", sceneId: "vip1" }
+          ]
+        },
+        vip1: {
+          title: "Ghế VIP 1",
+          type: "equirectangular",
+          panorama: "images/vip1.webp",
+          hotSpots: [
+            { pitch: 35, yaw: 0, type: "info", text: "Xem clip Trần Bầu Trời Sao", clickHandlerFunc: openPopup, clickHandlerArgs: {
+                title: "Trần Bầu Trời Sao Kiểu Sao Băng",
+                video: "videos/starlight.mp4",
+                desc: "Hệ thống sợi quang đổi màu kết hợp hiệu ứng sao băng chạy mượt mà."
+              }
+            },
+            { pitch: -10, yaw: 10, type: "info", text: "Xem clip Intro bước lên xe", clickHandlerFunc: openPopup, clickHandlerArgs: {
+                title: "Trải Nghiệm Bước Lên Khoang VIP",
+                video: "videos/intro.mp4",
+                desc: "Không gian rộng rãi, ghế da cao cấp chỉnh điện đa hướng."
+              }
+            },
+            { pitch: -5, yaw: 170, type: "scene", text: "Chuyển sang Ghế VIP 2", sceneId: "vip2" }
+          ]
+        },
+        vip2: {
+          title: "Ghế VIP 2",
+          type: "equirectangular",
+          panorama: "images/vip2.webp",
+          hotSpots: [
+            { pitch: -5, yaw: 0, type: "scene", text: "Về Ghế VIP 1", sceneId: "vip1" },
+            { pitch: -5, yaw: 180, type: "scene", text: "Xuống Băng sau", sceneId: "rear" }
+          ]
+        },
+        rear: {
+          title: "Băng Ghế Sau",
+          type: "equirectangular",
+          panorama: "images/rear.webp",
+          hotSpots: [
+            { pitch: -5, yaw: 0, type: "scene", text: "Lên Ghế VIP 2", sceneId: "vip2" }
+          ]
+        }
+      }
+    });
+
+    function switchScene(sceneId) {
+      viewer.loadScene(sceneId);
+      document.querySelectorAll('.minimap button').forEach(b => b.classList.remove('active'));
+      document.getElementById('btn-' + sceneId).classList.add('active');
+    }
+
+    function openPopup(e, args) {
+      document.getElementById('modalTitle').innerText = args.title;
+      document.getElementById('modalDesc').innerText = args.desc;
+      const vid = document.getElementById('modalVideo');
+      vid.src = args.video;
+      vid.play();
+      document.getElementById('infoModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      const vid = document.getElementById('modalVideo');
+      vid.pause();
+      vid.src = "";
+      document.getElementById('infoModal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
