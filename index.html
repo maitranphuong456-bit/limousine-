@@ -39,3 +39,302 @@
       backdrop-filter: blur(8px);
       color: #d4af37;
       border: 1px solid #d4af37;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .intro-btn:hover {
+      background: #d4af37;
+      color: #000;
+    }
+
+    /* Thanh chuyển vị trí ghế ở góc dưới */
+    .minimap {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 15, 15, 0.82);
+      backdrop-filter: blur(8px);
+      padding: 8px 12px;
+      border-radius: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+      max-width: 94vw;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .minimap button {
+      background: transparent;
+      color: #e0e0e0;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 8px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: 0.2s;
+      flex-shrink: 0;
+    }
+
+    .minimap button.active,
+    .minimap button:hover {
+      background: #d4af37;
+      color: #000;
+      border-color: #d4af37;
+      font-weight: 700;
+    }
+
+    /* Popup phát clip tiện ích */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .modal-content {
+      background: #1a1a1a;
+      color: #fff;
+      max-width: 680px;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #333;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #2e2e2e;
+    }
+
+    .modal-header h3 {
+      font-size: 16px;
+      color: #d4af37;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: #ccc;
+      font-size: 26px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      color: #fff;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+    }
+
+    .modal-body video {
+      width: 100%;
+      max-height: 60vh;
+      background: #000;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .modal-body p {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Khung hiển thị 360° -->
+  <div id="panorama"></div>
+
+  <!-- Nút mở nhanh clip Intro -->
+  <button class="intro-btn" onclick="openPopup(null, {
+    title: 'Trải Nghiệm Bước Lên Khoang VIP',
+    video: 'videos/intro.mp4',
+    desc: 'Không gian nội thất Limousine rộng rãi, ghế da cao cấp chỉnh điện đa hướng.'
+  })">▶ Xem Intro</button>
+
+  <!-- Thanh chọn 4 vị trí ghế -->
+  <div class="minimap">
+    <button id="btn-driver" onclick="switchScene('driver')">Khoang lái</button>
+    <button id="btn-vip1" class="active" onclick="switchScene('vip1')">Ghế VIP 1</button>
+    <button id="btn-vip2" onclick="switchScene('vip2')">Ghế VIP 2</button>
+    <button id="btn-rear" onclick="switchScene('rear')">Băng sau</button>
+  </div>
+
+  <!-- Popup xem video tiện ích -->
+  <div id="infoModal" class="modal" onclick="closeModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 id="modalTitle">Tiện ích nội thất</h3>
+        <button class="close-btn" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <video id="modalVideo" controls autoplay loop playsinline></video>
+        <p id="modalDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const viewer = pannellum.viewer('panorama', {
+      default: {
+        firstScene: "vip1",
+        autoLoad: true,
+        sceneFadeDuration: 800,
+        hfov: 100
+      },
+      scenes: {
+        driver: {
+          title: "Khoang Lái",
+          type: "equirectangular",
+          panorama: "images/driver.webp",
+          hotSpots: [
+            {
+              pitch: -5,
+              yaw: 180,
+              type: "scene",
+              text: "Ra khoang Ghế VIP 1",
+              sceneId: "vip1"
+            }
+          ]
+        },
+        vip1: {
+          title: "Ghế VIP 1",
+          type: "equirectangular",
+          panorama: "images/vip1.webp",
+          hotSpots: [
+            {
+              pitch: 35,
+              yaw: 0,
+              type: "info",
+              text: "Xem clip Trần Bầu Trời Sao",
+              clickHandlerFunc: openPopup,
+              clickHandlerArgs: {
+                title: "Trần Bầu Trời Sao Kiểu Sao Băng",
+                video: "videos/starlight.mp4",
+                desc: "Hệ thống sợi quang đổi màu kết hợp hiệu ứng sao băng chạy mượt mà."
+              }
+            },
+            {
+              pitch: -10,
+              yaw: 10,
+              type: "info",
+              text: "Xem clip Intro bước lên xe",
+              clickHandlerFunc: openPopup,
+              clickHandlerArgs: {
+                title: "Trải Nghiệm Bước Lên Khoang VIP",
+                video: "videos/intro.mp4",
+                desc: "Không gian rộng rãi, ghế da cao cấp chỉnh điện đa hướng."
+              }
+            },
+            {
+              pitch: -5,
+              yaw: 170,
+              type: "scene",
+              text: "Chuyển sang Ghế VIP 2",
+              sceneId: "vip2"
+            },
+            {
+              pitch: -5,
+              yaw: -10,
+              type: "scene",
+              text: "Lên Khoang Lái",
+              sceneId: "driver"
+            }
+          ]
+        },
+        vip2: {
+          title: "Ghế VIP 2",
+          type: "equirectangular",
+          panorama: "images/vip2.webp",
+          hotSpots: [
+            {
+              pitch: -5,
+              yaw: 0,
+              type: "scene",
+              text: "Về Ghế VIP 1",
+              sceneId: "vip1"
+            },
+            {
+              pitch: -5,
+              yaw: 180,
+              type: "scene",
+              text: "Xuống Băng sau",
+              sceneId: "rear"
+            }
+          ]
+        },
+        rear: {
+          title: "Băng Ghế Sau",
+          type: "equirectangular",
+          panorama: "images/rear.webp",
+          hotSpots: [
+            {
+              pitch: -5,
+              yaw: 0,
+              type: "scene",
+              text: "Lên Ghế VIP 2",
+              sceneId: "vip2"
+            }
+          ]
+        }
+      }
+    });
+
+    function setActiveButton(sceneId) {
+      document.querySelectorAll('.minimap button').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = document.getElementById('btn-' + sceneId);
+      if (activeBtn) activeBtn.classList.add('active');
+    }
+
+    function switchScene(sceneId) {
+      viewer.loadScene(sceneId);
+      setActiveButton(sceneId);
+    }
+
+    viewer.on('scenechange', function(sceneId) {
+      setActiveButton(sceneId);
+    });
+
+    function openPopup(e, args) {
+      document.getElementById('modalTitle').innerText = args.title;
+      document.getElementById('modalDesc').innerText = args.desc;
+      const vid = document.getElementById('modalVideo');
+      vid.src = args.video;
+      vid.play().catch(() => {});
+      document.getElementById('infoModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      const vid = document.getElementById('modalVideo');
+      vid.pause();
+      vid.removeAttribute('src');
+      vid.load();
+      document.getElementById('infoModal').style.display = 'none';
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+</body>
+</html>
