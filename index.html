@@ -292,6 +292,11 @@
           </div>
         </div>
 
+        <!-- 1b. Cá nhân hóa (Direct Link to Bespoke Studio Page) -->
+        <a href="ca-nhan-hoa.html" class="py-1 font-display text-[12px] font-light uppercase tracking-[0.18em] text-white/85 transition-colors hover:text-white">
+          Cá nhân hóa
+        </a>
+
         <!-- 2. Giá xe & Công cụ -->
         <div class="nav-item relative py-1">
           <button type="button" class="nav-trigger flex items-center gap-1.5 font-display text-[12px] font-light uppercase tracking-[0.18em] text-white/85 transition-colors hover:text-white">
@@ -346,7 +351,7 @@
                   </a>
                 </li>
                 <li>
-                  <a href="#configurator" class="flex w-full items-center justify-between px-3 py-2.5 text-xs font-light tracking-wider text-white/80 transition-colors hover:bg-white/5 hover:text-white">
+                  <a href="ca-nhan-hoa.html" class="flex w-full items-center justify-between px-3 py-2.5 text-xs font-light tracking-wider text-white/80 transition-colors hover:bg-white/5 hover:text-white">
                     <span>Cá nhân hóa nội thất theo yêu cầu</span>
                     <span class="text-white/40">→</span>
                   </a>
@@ -407,7 +412,7 @@
           </div>
         </div>
         <div class="grid grid-cols-2 gap-2 border-t border-white/10 pt-4 text-xs font-light tracking-wider text-white/80">
-          <a href="#configurator" class="mobile-nav-link border border-white/15 px-3 py-2.5 hover:border-white/50">Cá nhân hóa xe</a>
+          <a href="ca-nhan-hoa.html" class="mobile-nav-link border border-white/15 px-3 py-2.5 hover:border-white/50">Cá nhân hóa xe</a>
           <button type="button" data-open-compare class="border border-white/15 px-3 py-2.5 text-left hover:border-white/50">So sánh 4 dòng xe</button>
           <button type="button" data-open-finance class="border border-white/15 px-3 py-2.5 text-left hover:border-white/50">Ước tính trả góp</button>
           <a href="#services" class="mobile-nav-link border border-white/15 px-3 py-2.5 hover:border-white/50">Dịch vụ &amp; Hỗ trợ</a>
@@ -503,164 +508,50 @@
     </div>
   </section>
 
-  <!-- ==================== BESPOKE CONFIGURATOR (LEXUS STUDIO STYLE) ==================== -->
-  <section id="configurator" class="border-t border-black/10 bg-[#f7f7f5] py-24 text-[#111111] sm:py-32">
+  <!-- ==================== BESPOKE CONFIGURATOR ENTRY (LINKS TO CA-NHAN-HOA.HTML) ==================== -->
+  <section id="configurator" class="border-t border-black/10 bg-[#f7f7f5] py-20 text-[#111111] sm:py-28">
     <div class="mx-auto max-w-[1440px] px-6 sm:px-10">
-      <!-- Minimalist Section Header -->
-      <div class="mb-12 border-b border-[#e2e2de] pb-8 sm:mb-16">
-        <p class="font-display text-[11px] font-normal uppercase tracking-[0.32em] text-[#666662]">
-          Autokingdom Bespoke Studio
-        </p>
-        <div class="mt-3 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <h2 class="font-display text-3xl font-light uppercase tracking-[0.16em] text-[#111111] sm:text-4xl">
-            CÁ NHÂN HÓA XE THEO YÊU CẦU
-          </h2>
-          <p class="max-w-md text-xs font-light leading-relaxed tracking-wide text-[#555550] md:text-right">
-            Tùy chỉnh nền xe, màu da Nappa và trang bị tiện nghi khoang thương gia theo gu thẩm mỹ riêng của Quý khách.
-          </p>
-        </div>
-      </div>
-
-      <!-- 2-Column Layout: 60% Left Visual / 40% Right Controls (Stacks vertically on mobile) -->
-      <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-[3fr_2fr] lg:gap-16">
-        <!-- LEFT COLUMN (60%): Large Centered Interior Visual + Leather Swatch Selector -->
-        <div class="flex flex-col items-center">
-          <!-- Large Centered Image Frame -->
-          <div class="flex w-full items-center justify-center border border-[#e5e5e0] bg-white p-4 sm:p-8">
-            <div class="relative mx-auto aspect-[3/4] w-full max-w-[460px] overflow-hidden bg-[#f0efea]">
+      <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-6">
+          <div class="overflow-hidden border border-[#e2e2de] bg-[#121212] shadow-sm">
+            <div class="aspect-[16/10] w-full overflow-hidden">
               <img
-                id="cfg-preview-img"
-                src=""
-                alt="Nội thất Limousine cá nhân hóa"
-                class="cfg-image-stage h-full w-full object-cover object-center"
+                src="images/configurator/ford18_basic_ak01_micro_chp01_limlao.webp"
+                alt="Autokingdom Bespoke Studio - Cá nhân hóa nội thất Limousine"
+                loading="lazy"
+                class="h-full w-full object-contain bg-[#111110]"
               />
             </div>
           </div>
-
-          <!-- Leather Color Swatches (Centered directly below image) -->
-          <div class="mt-7 flex w-full flex-col items-center">
-            <p class="font-display text-[10px] font-medium uppercase tracking-[0.26em] text-[#666662]">
-              Chọn màu da nội thất
-            </p>
-            <div
-              id="cfg-swatches"
-              role="radiogroup"
-              aria-label="Chọn màu da nội thất"
-              class="mt-4 flex flex-wrap items-center justify-center gap-4"
-            >
-              <!-- Populated automatically from CONFIGURATOR_FILES matching images/configurator/ -->
-            </div>
-            <p id="cfg-color-name" class="mt-4 font-display text-xs font-medium uppercase tracking-[0.18em] text-[#111111]">
-              —
-            </p>
-          </div>
         </div>
-
-        <!-- RIGHT COLUMN (40%): Model Title, Price, Option Buttons & Dual Black Lexus CTAs -->
-        <div class="flex flex-col border-t border-[#e2e2de] pt-8 lg:sticky lg:top-28 lg:border-t-0 lg:pt-0">
-          <!-- Model Heading & Price Subtitle -->
-          <div>
-            <p class="font-display text-[10px] font-medium uppercase tracking-[0.28em] text-[#666662]">
-              Cấu hình thương gia 10 chỗ
-            </p>
-            <h3 id="cfg-model-title" class="mt-2.5 font-display text-2xl font-light uppercase leading-snug tracking-[0.14em] text-[#111111] sm:text-3xl">
-              FORD TRANSIT LIMOUSINE 2026
-            </h3>
-            <div class="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span class="font-display text-sm font-medium tracking-[0.08em] text-[#111111]">Giá từ: Liên hệ</span>
-              <span id="cfg-model-ref-price" class="text-xs font-light tracking-wide text-[#666662]">(Tham khảo từ ~1,35 tỷ VNĐ)</span>
-            </div>
-            <p id="cfg-model-desc" class="mt-3 text-sm font-light leading-relaxed text-[#52524e]">
-              Khoang hành khách 10 chỗ chế tác thủ công chuẩn thương gia với da Nappa cao cấp, cách âm đa lớp và hệ thống giải trí đồng bộ.
-            </p>
+        <div class="lg:col-span-6">
+          <p class="font-display text-[11px] font-medium uppercase tracking-[0.32em] text-[#666662]">
+            Autokingdom Bespoke Studio
+          </p>
+          <h2 class="mt-3 font-display text-3xl font-light uppercase leading-tight tracking-[0.16em] text-[#111111] sm:text-4xl">
+            CÁ NHÂN HÓA XE THEO YÊU CẦU
+          </h2>
+          <div class="mt-5 h-px w-16 bg-[#111111]/35"></div>
+          <p class="mt-6 text-sm font-light leading-7 text-[#52524e]">
+            Tự tay phối màu da nội thất (Micro CHP01, Micro ST2019, Vario 02), sơn giả gỗ (Gỗ Lim Lào, Gỗ Mun Đen, Gỗ Trơ Tri), gói trần xe, kiểu ghế AK01/AK02 cùng tiện nghi tủ lạnh và rèm cửa theo phong cách riêng.
+          </p>
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <span class="inline-block h-8 w-8 overflow-hidden rounded-[2px] border border-black/20"><img src="images/swatches/da_micro_chp01.jpg" alt="Da Micro CHP01" class="h-full w-full object-cover object-left scale-125" /></span>
+            <span class="inline-block h-8 w-8 overflow-hidden rounded-[2px] border border-black/20"><img src="images/swatches/da_micro_st2019.jpg" alt="Da Micro ST2019" class="h-full w-full object-cover scale-125" /></span>
+            <span class="inline-block h-8 w-8 overflow-hidden rounded-[2px] border border-black/20"><img src="images/swatches/da_vario_02.jpg" alt="Da Vario 02" class="h-full w-full object-cover scale-150" /></span>
+            <span class="mx-1 h-5 w-px bg-[#d4d4ce]" aria-hidden="true"></span>
+            <span class="inline-block h-8 w-8 overflow-hidden rounded-[2px] border border-black/20"><img src="images/swatches/sondago_limlao.jpg" alt="Gỗ Lim Lào" class="h-full w-full object-cover object-[50%_62%] scale-[1.85]" /></span>
+            <span class="inline-block h-8 w-8 overflow-hidden rounded-[2px] border border-black/20"><img src="images/swatches/sondago_munden.jpg" alt="Gỗ Mun Đen" class="h-full w-full object-cover object-[50%_62%] scale-[1.85]" /></span>
+            <span class="inline-block h-8 w-8 overflow-hidden rounded-[2px] border border-black/20"><img src="images/swatches/sondago_trotri.jpg" alt="Gỗ Trơ Tri" class="h-full w-full object-cover object-[50%_62%] scale-[1.85]" /></span>
           </div>
-
-          <!-- Personalization Option Groups -->
-          <div class="mt-8 space-y-6 border-t border-[#e2e2de] pt-7">
-            <!-- 1. Base Vehicle -->
-            <div>
-              <p id="cfg-label-platform" class="mb-2.5 font-display text-[10px] font-medium uppercase tracking-[0.24em] text-[#555550]">
-                01 · Dòng xe nền
-              </p>
-              <div role="radiogroup" aria-labelledby="cfg-label-platform" class="grid grid-cols-2 gap-2.5">
-                <button type="button" role="radio" aria-checked="true" data-cfg-group="platform" data-cfg-value="Ford Transit 2026" class="cfg-option-btn active px-3.5 py-3 text-center text-xs font-normal tracking-wide">
-                  Ford Transit 2026
-                </button>
-                <button type="button" role="radio" aria-checked="false" data-cfg-group="platform" data-cfg-value="Hyundai Solati" class="cfg-option-btn px-3.5 py-3 text-center text-xs font-normal tracking-wide">
-                  Hyundai Solati
-                </button>
-              </div>
-            </div>
-
-            <!-- 2. Seat Type -->
-            <div>
-              <p id="cfg-label-seat" class="mb-2.5 font-display text-[10px] font-medium uppercase tracking-[0.24em] text-[#555550]">
-                02 · Loại ghế
-              </p>
-              <div role="radiogroup" aria-labelledby="cfg-label-seat" class="grid grid-cols-2 gap-2.5">
-                <button type="button" role="radio" aria-checked="true" data-cfg-group="seat" data-cfg-value="Ghế VIP chỉnh điện" class="cfg-option-btn active px-3.5 py-3 text-center text-xs font-normal tracking-wide">
-                  Ghế VIP chỉnh điện
-                </button>
-                <button type="button" role="radio" aria-checked="false" data-cfg-group="seat" data-cfg-value="Ghế Chủ tịch Massage" class="cfg-option-btn px-3.5 py-3 text-center text-xs font-normal tracking-wide">
-                  Ghế Chủ tịch Massage
-                </button>
-              </div>
-            </div>
-
-            <!-- 3. Fridge -->
-            <div>
-              <p id="cfg-label-fridge" class="mb-2.5 font-display text-[10px] font-medium uppercase tracking-[0.24em] text-[#555550]">
-                03 · Tủ lạnh
-              </p>
-              <div role="radiogroup" aria-labelledby="cfg-label-fridge" class="grid grid-cols-2 gap-2.5">
-                <button type="button" role="radio" aria-checked="true" data-cfg-group="fridge" data-cfg-value="Có tủ" class="cfg-option-btn active px-3.5 py-3 text-center text-xs font-normal tracking-wide">
-                  Có tủ
-                </button>
-                <button type="button" role="radio" aria-checked="false" data-cfg-group="fridge" data-cfg-value="Không tủ" class="cfg-option-btn px-3.5 py-3 text-center text-xs font-normal tracking-wide">
-                  Không tủ
-                </button>
-              </div>
-            </div>
-
-            <!-- 4. Curtain System -->
-            <div>
-              <p id="cfg-label-curtain" class="mb-2.5 font-display text-[10px] font-medium uppercase tracking-[0.24em] text-[#555550]">
-                04 · Hệ thống rèm
-              </p>
-              <div role="radiogroup" aria-labelledby="cfg-label-curtain" class="grid grid-cols-2 gap-2.5">
-                <button type="button" role="radio" aria-checked="false" data-cfg-group="curtain" data-cfg-value="Rèm cơ" class="cfg-option-btn px-3.5 py-3 text-center text-xs font-normal tracking-wide">
-                  Rèm cơ
-                </button>
-                <button type="button" role="radio" aria-checked="true" data-cfg-group="curtain" data-cfg-value="Rèm điện" class="cfg-option-btn active px-3.5 py-3 text-center text-xs font-normal tracking-wide">
-                  Rèm điện
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Dual Adjacent Lexus-style Black Rectangular CTA Buttons -->
-          <div class="mt-9 border-t border-[#e2e2de] pt-7">
-            <div class="grid grid-cols-2 gap-2">
-              <button
-                id="cfg-quote-btn"
-                type="button"
-                class="flex items-center justify-center gap-2 border border-[#111111] bg-[#111111] px-4 py-4 font-display text-[11px] font-medium uppercase tracking-[0.2em] text-white transition-colors duration-200 hover:bg-[#2b2b2b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]"
-              >
-                <span>Nhận báo giá</span>
-                <span aria-hidden="true" class="text-xs opacity-75">→</span>
-              </button>
-              <button
-                id="cfg-book-btn"
-                type="button"
-                class="flex items-center justify-center gap-2 border border-[#111111] bg-[#111111] px-4 py-4 font-display text-[11px] font-medium uppercase tracking-[0.2em] text-white transition-colors duration-200 hover:bg-[#2b2b2b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]"
-              >
-                <span>Đặt lịch xem xe</span>
-                <span aria-hidden="true" class="text-xs opacity-75">→</span>
-              </button>
-            </div>
-            <p class="mt-3.5 text-center text-[11px] font-light tracking-wide text-[#666662]">
-              Cần tư vấn trực tiếp? Gọi Hotline <a href="tel:0814222344" class="font-normal text-[#111111] underline underline-offset-4 hover:opacity-75">0814 222 344</a>
-            </p>
+          <div class="mt-9 flex flex-wrap gap-3">
+            <a
+              href="ca-nhan-hoa.html"
+              class="inline-flex items-center justify-center gap-3 border border-[#111111] bg-[#111111] px-8 py-4 font-display text-[11px] font-medium uppercase tracking-[0.22em] text-white transition-colors duration-200 hover:bg-[#2b2b2b]"
+            >
+              <span>Cá nhân hóa xe ngay</span>
+              <span aria-hidden="true">→</span>
+            </a>
           </div>
         </div>
       </div>
@@ -833,7 +724,7 @@
         </div>
         <div class="flex flex-wrap gap-x-8 gap-y-3 font-display text-[11px] font-light uppercase tracking-[0.2em] text-white/65">
           <a href="#models" class="hover:text-white">Mẫu xe</a>
-          <a href="#configurator" class="hover:text-white">Cá nhân hóa</a>
+          <a href="ca-nhan-hoa.html" class="hover:text-white">Cá nhân hóa</a>
           <button type="button" data-open-compare class="hover:text-white">So sánh 4 dòng xe</button>
           <button type="button" data-open-finance class="hover:text-white">Ước tính trả góp</button>
           <a href="#services" class="hover:text-white">Dịch vụ</a>
@@ -2131,6 +2022,7 @@
       }
 
       function initConfigurator() {
+        if (!cfgPreviewImg || !cfgSwatchesEl) return;
         // Bind option groups
         document.querySelectorAll('[data-cfg-group]').forEach((btn) => {
           btn.addEventListener('click', () => {
