@@ -188,6 +188,54 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+
+    /* Lexus-style Configurator controls */
+    .cfg-swatch {
+      width: 32px;
+      height: 32px;
+      border-radius: 2px;
+      border: 1px solid rgba(17, 17, 17, 0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+    }
+    .cfg-swatch:hover {
+      border-color: #111111;
+    }
+    .cfg-swatch.active {
+      border-color: rgba(17, 17, 17, 0.35);
+      box-shadow: 0 0 0 3px #f7f7f5, 0 0 0 5px #111111;
+    }
+    .cfg-swatch:focus-visible {
+      outline: 2px solid #111111;
+      outline-offset: 4px;
+    }
+
+    .cfg-option-btn {
+      border: 1px solid #d4d4d0;
+      background-color: #ffffff;
+      color: #111111;
+      transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+      cursor: pointer;
+    }
+    .cfg-option-btn:hover {
+      border-color: #111111;
+    }
+    .cfg-option-btn.active {
+      background-color: #111111;
+      color: #ffffff;
+      border-color: #111111;
+    }
+    .cfg-option-btn:focus-visible {
+      outline: 2px solid #111111;
+      outline-offset: 2px;
+    }
+
+    .cfg-image-stage {
+      transition: opacity 0.28s ease;
+    }
+    .cfg-image-stage.is-fading {
+      opacity: 0;
+    }
   </style>
 </head>
 <body class="bg-obsidian text-white selection:bg-white selection:text-black">
@@ -298,7 +346,7 @@
                   </a>
                 </li>
                 <li>
-                  <a href="#services" class="flex w-full items-center justify-between px-3 py-2.5 text-xs font-light tracking-wider text-white/80 transition-colors hover:bg-white/5 hover:text-white">
+                  <a href="#configurator" class="flex w-full items-center justify-between px-3 py-2.5 text-xs font-light tracking-wider text-white/80 transition-colors hover:bg-white/5 hover:text-white">
                     <span>Cá nhân hóa nội thất theo yêu cầu</span>
                     <span class="text-white/40">→</span>
                   </a>
@@ -359,10 +407,10 @@
           </div>
         </div>
         <div class="grid grid-cols-2 gap-2 border-t border-white/10 pt-4 text-xs font-light tracking-wider text-white/80">
+          <a href="#configurator" class="mobile-nav-link border border-white/15 px-3 py-2.5 hover:border-white/50">Cá nhân hóa xe</a>
           <button type="button" data-open-compare class="border border-white/15 px-3 py-2.5 text-left hover:border-white/50">So sánh 4 dòng xe</button>
           <button type="button" data-open-finance class="border border-white/15 px-3 py-2.5 text-left hover:border-white/50">Ước tính trả góp</button>
           <a href="#services" class="mobile-nav-link border border-white/15 px-3 py-2.5 hover:border-white/50">Dịch vụ &amp; Hỗ trợ</a>
-          <a href="#showroom" class="mobile-nav-link border border-white/15 px-3 py-2.5 hover:border-white/50">Khám phá Showroom</a>
         </div>
         <div class="flex flex-col gap-3 border-t border-white/10 pt-4">
           <button type="button" data-open-booking class="btn-lexus w-full py-3">Đặt lịch xem xe</button>
@@ -451,6 +499,170 @@
       <!-- 2x2 Luxury Vehicle Grid -->
       <div id="models-grid" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
         <!-- Populated dynamically from VEHICLES array -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BESPOKE CONFIGURATOR (LEXUS STUDIO STYLE) ==================== -->
+  <section id="configurator" class="border-t border-black/10 bg-[#f7f7f5] py-24 text-[#111111] sm:py-32">
+    <div class="mx-auto max-w-[1440px] px-6 sm:px-10">
+      <!-- Minimalist Section Header -->
+      <div class="mb-12 border-b border-[#e2e2de] pb-8 sm:mb-16">
+        <p class="font-display text-[11px] font-normal uppercase tracking-[0.32em] text-[#666662]">
+          Autokingdom Bespoke Studio
+        </p>
+        <div class="mt-3 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <h2 class="font-display text-3xl font-light uppercase tracking-[0.16em] text-[#111111] sm:text-4xl">
+            CÁ NHÂN HÓA XE THEO YÊU CẦU
+          </h2>
+          <p class="max-w-md text-xs font-light leading-relaxed tracking-wide text-[#555550] md:text-right">
+            Tùy chỉnh nền xe, màu da Nappa và trang bị tiện nghi khoang thương gia theo gu thẩm mỹ riêng của Quý khách.
+          </p>
+        </div>
+      </div>
+
+      <!-- 2-Column Layout: 60% Left Visual / 40% Right Controls (Stacks vertically on mobile) -->
+      <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-[3fr_2fr] lg:gap-16">
+        <!-- LEFT COLUMN (60%): Large Centered Interior Visual + Leather Swatch Selector -->
+        <div class="flex flex-col items-center">
+          <!-- Large Centered Image Frame -->
+          <div class="flex w-full items-center justify-center border border-[#e5e5e0] bg-white p-4 sm:p-8">
+            <div class="relative mx-auto aspect-[3/4] w-full max-w-[460px] overflow-hidden bg-[#f0efea]">
+              <img
+                id="cfg-preview-img"
+                src=""
+                alt="Nội thất Limousine cá nhân hóa"
+                class="cfg-image-stage h-full w-full object-cover object-center"
+              />
+            </div>
+          </div>
+
+          <!-- Leather Color Swatches (Centered directly below image) -->
+          <div class="mt-7 flex w-full flex-col items-center">
+            <p class="font-display text-[10px] font-medium uppercase tracking-[0.26em] text-[#666662]">
+              Chọn màu da nội thất
+            </p>
+            <div
+              id="cfg-swatches"
+              role="radiogroup"
+              aria-label="Chọn màu da nội thất"
+              class="mt-4 flex flex-wrap items-center justify-center gap-4"
+            >
+              <!-- Populated automatically from CONFIGURATOR_FILES matching images/configurator/ -->
+            </div>
+            <p id="cfg-color-name" class="mt-4 font-display text-xs font-medium uppercase tracking-[0.18em] text-[#111111]">
+              —
+            </p>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN (40%): Model Title, Price, Option Buttons & Dual Black Lexus CTAs -->
+        <div class="flex flex-col border-t border-[#e2e2de] pt-8 lg:sticky lg:top-28 lg:border-t-0 lg:pt-0">
+          <!-- Model Heading & Price Subtitle -->
+          <div>
+            <p class="font-display text-[10px] font-medium uppercase tracking-[0.28em] text-[#666662]">
+              Cấu hình thương gia 10 chỗ
+            </p>
+            <h3 id="cfg-model-title" class="mt-2.5 font-display text-2xl font-light uppercase leading-snug tracking-[0.14em] text-[#111111] sm:text-3xl">
+              FORD TRANSIT LIMOUSINE 2026
+            </h3>
+            <div class="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span class="font-display text-sm font-medium tracking-[0.08em] text-[#111111]">Giá từ: Liên hệ</span>
+              <span id="cfg-model-ref-price" class="text-xs font-light tracking-wide text-[#666662]">(Tham khảo từ ~1,35 tỷ VNĐ)</span>
+            </div>
+            <p id="cfg-model-desc" class="mt-3 text-sm font-light leading-relaxed text-[#52524e]">
+              Khoang hành khách 10 chỗ chế tác thủ công chuẩn thương gia với da Nappa cao cấp, cách âm đa lớp và hệ thống giải trí đồng bộ.
+            </p>
+          </div>
+
+          <!-- Personalization Option Groups -->
+          <div class="mt-8 space-y-6 border-t border-[#e2e2de] pt-7">
+            <!-- 1. Base Vehicle -->
+            <div>
+              <p id="cfg-label-platform" class="mb-2.5 font-display text-[10px] font-medium uppercase tracking-[0.24em] text-[#555550]">
+                01 · Dòng xe nền
+              </p>
+              <div role="radiogroup" aria-labelledby="cfg-label-platform" class="grid grid-cols-2 gap-2.5">
+                <button type="button" role="radio" aria-checked="true" data-cfg-group="platform" data-cfg-value="Ford Transit 2026" class="cfg-option-btn active px-3.5 py-3 text-center text-xs font-normal tracking-wide">
+                  Ford Transit 2026
+                </button>
+                <button type="button" role="radio" aria-checked="false" data-cfg-group="platform" data-cfg-value="Hyundai Solati" class="cfg-option-btn px-3.5 py-3 text-center text-xs font-normal tracking-wide">
+                  Hyundai Solati
+                </button>
+              </div>
+            </div>
+
+            <!-- 2. Seat Type -->
+            <div>
+              <p id="cfg-label-seat" class="mb-2.5 font-display text-[10px] font-medium uppercase tracking-[0.24em] text-[#555550]">
+                02 · Loại ghế
+              </p>
+              <div role="radiogroup" aria-labelledby="cfg-label-seat" class="grid grid-cols-2 gap-2.5">
+                <button type="button" role="radio" aria-checked="true" data-cfg-group="seat" data-cfg-value="Ghế VIP chỉnh điện" class="cfg-option-btn active px-3.5 py-3 text-center text-xs font-normal tracking-wide">
+                  Ghế VIP chỉnh điện
+                </button>
+                <button type="button" role="radio" aria-checked="false" data-cfg-group="seat" data-cfg-value="Ghế Chủ tịch Massage" class="cfg-option-btn px-3.5 py-3 text-center text-xs font-normal tracking-wide">
+                  Ghế Chủ tịch Massage
+                </button>
+              </div>
+            </div>
+
+            <!-- 3. Fridge -->
+            <div>
+              <p id="cfg-label-fridge" class="mb-2.5 font-display text-[10px] font-medium uppercase tracking-[0.24em] text-[#555550]">
+                03 · Tủ lạnh
+              </p>
+              <div role="radiogroup" aria-labelledby="cfg-label-fridge" class="grid grid-cols-2 gap-2.5">
+                <button type="button" role="radio" aria-checked="true" data-cfg-group="fridge" data-cfg-value="Có tủ" class="cfg-option-btn active px-3.5 py-3 text-center text-xs font-normal tracking-wide">
+                  Có tủ
+                </button>
+                <button type="button" role="radio" aria-checked="false" data-cfg-group="fridge" data-cfg-value="Không tủ" class="cfg-option-btn px-3.5 py-3 text-center text-xs font-normal tracking-wide">
+                  Không tủ
+                </button>
+              </div>
+            </div>
+
+            <!-- 4. Curtain System -->
+            <div>
+              <p id="cfg-label-curtain" class="mb-2.5 font-display text-[10px] font-medium uppercase tracking-[0.24em] text-[#555550]">
+                04 · Hệ thống rèm
+              </p>
+              <div role="radiogroup" aria-labelledby="cfg-label-curtain" class="grid grid-cols-2 gap-2.5">
+                <button type="button" role="radio" aria-checked="false" data-cfg-group="curtain" data-cfg-value="Rèm cơ" class="cfg-option-btn px-3.5 py-3 text-center text-xs font-normal tracking-wide">
+                  Rèm cơ
+                </button>
+                <button type="button" role="radio" aria-checked="true" data-cfg-group="curtain" data-cfg-value="Rèm điện" class="cfg-option-btn active px-3.5 py-3 text-center text-xs font-normal tracking-wide">
+                  Rèm điện
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dual Adjacent Lexus-style Black Rectangular CTA Buttons -->
+          <div class="mt-9 border-t border-[#e2e2de] pt-7">
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                id="cfg-quote-btn"
+                type="button"
+                class="flex items-center justify-center gap-2 border border-[#111111] bg-[#111111] px-4 py-4 font-display text-[11px] font-medium uppercase tracking-[0.2em] text-white transition-colors duration-200 hover:bg-[#2b2b2b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]"
+              >
+                <span>Nhận báo giá</span>
+                <span aria-hidden="true" class="text-xs opacity-75">→</span>
+              </button>
+              <button
+                id="cfg-book-btn"
+                type="button"
+                class="flex items-center justify-center gap-2 border border-[#111111] bg-[#111111] px-4 py-4 font-display text-[11px] font-medium uppercase tracking-[0.2em] text-white transition-colors duration-200 hover:bg-[#2b2b2b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]"
+              >
+                <span>Đặt lịch xem xe</span>
+                <span aria-hidden="true" class="text-xs opacity-75">→</span>
+              </button>
+            </div>
+            <p class="mt-3.5 text-center text-[11px] font-light tracking-wide text-[#666662]">
+              Cần tư vấn trực tiếp? Gọi Hotline <a href="tel:0814222344" class="font-normal text-[#111111] underline underline-offset-4 hover:opacity-75">0814 222 344</a>
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -621,6 +833,7 @@
         </div>
         <div class="flex flex-wrap gap-x-8 gap-y-3 font-display text-[11px] font-light uppercase tracking-[0.2em] text-white/65">
           <a href="#models" class="hover:text-white">Mẫu xe</a>
+          <a href="#configurator" class="hover:text-white">Cá nhân hóa</a>
           <button type="button" data-open-compare class="hover:text-white">So sánh 4 dòng xe</button>
           <button type="button" data-open-finance class="hover:text-white">Ước tính trả góp</button>
           <a href="#services" class="hover:text-white">Dịch vụ</a>
@@ -917,9 +1130,63 @@
         </div>
 
         <a href="https://zalo.me/0814222344" target="_blank" rel="noopener noreferrer" class="btn-lexus w-full">
-          NHẬN BẢNG TÍNH CHI TIẾT QUA ZALO
+          NHẬN BÁO GIÁ CHI TIẾT QUA ZALO
         </a>
       </div>
+    </div>
+  </div>
+
+  <!-- ==================== CONFIGURATOR QUOTE SUMMARY MODAL ==================== -->
+  <div id="quote-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="quote-modal-title">
+    <div class="relative w-full max-w-xl border border-[#e2e2de] bg-white p-6 text-[#111111] shadow-2xl sm:p-10">
+      <div class="flex items-start justify-between border-b border-[#e2e2de] pb-5">
+        <div>
+          <p class="font-display text-[10px] font-medium uppercase tracking-[0.28em] text-[#666662]">Tóm tắt cấu hình cá nhân hóa</p>
+          <h3 id="quote-modal-title" class="mt-1.5 font-display text-xl font-light uppercase tracking-[0.16em] text-[#111111]">YÊU CẦU BÁO GIÁ</h3>
+        </div>
+        <button id="close-quote-modal" type="button" aria-label="Đóng bảng tóm tắt báo giá" class="flex h-9 w-9 items-center justify-center border border-[#d4d4d0] text-[#111111] transition-colors hover:border-[#111111] hover:bg-[#111111] hover:text-white">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Summary Table -->
+      <div id="quote-summary-list" class="mt-6 divide-y divide-[#ecece8] border border-[#e2e2de] bg-[#fafaf8] px-5 py-1 text-sm">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Ready-to-send Zalo Message Preview -->
+      <div class="mt-5">
+        <label for="quote-message-text" class="block font-display text-[10px] font-medium uppercase tracking-[0.22em] text-[#666662]">
+          Nội dung gửi chuyên viên tư vấn (Zalo)
+        </label>
+        <textarea
+          id="quote-message-text"
+          rows="4"
+          readonly
+          class="mt-2 w-full resize-none border border-[#d4d4d0] bg-[#f7f7f5] p-3.5 text-xs font-light leading-relaxed text-[#222220] focus:border-[#111111] focus:outline-none"
+        ></textarea>
+      </div>
+
+      <!-- Copy & Zalo Actions -->
+      <div class="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        <button
+          id="quote-copy-btn"
+          type="button"
+          class="flex items-center justify-center gap-2 border border-[#111111] bg-white px-4 py-3.5 font-display text-[11px] font-medium uppercase tracking-[0.2em] text-[#111111] transition-colors hover:bg-[#111111] hover:text-white"
+        >
+          Sao chép cấu hình
+        </button>
+        <button
+          id="quote-zalo-btn"
+          type="button"
+          class="flex items-center justify-center gap-2 border border-[#111111] bg-[#111111] px-4 py-3.5 font-display text-[11px] font-medium uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#2b2b2b]"
+        >
+          Copy &amp; Gửi Zalo ↗
+        </button>
+      </div>
+      <p id="quote-copy-status" role="status" aria-live="polite" class="mt-3 min-h-[1rem] text-center text-xs font-normal text-[#111111]"></p>
     </div>
   </div>
 
@@ -1124,12 +1391,13 @@
       const compareModal = document.getElementById('compare-modal');
       const bookingModal = document.getElementById('booking-modal');
       const financeModal = document.getElementById('finance-modal');
+      const quoteModal = document.getElementById('quote-modal');
 
       function lockBodyScroll() {
         document.body.style.overflow = 'hidden';
       }
       function unlockBodyScrollIfNoModal() {
-        const anyOpen = [vehicleModal, lightboxModal, compareModal, bookingModal, financeModal]
+        const anyOpen = [vehicleModal, lightboxModal, compareModal, bookingModal, financeModal, quoteModal]
           .some((el) => el.classList.contains('active'));
         if (!anyOpen) {
           document.body.style.overflow = '';
@@ -1641,6 +1909,8 @@
             closeLightbox();
           } else if (vehicleModal.classList.contains('active')) {
             closeVehicleModal();
+          } else if (quoteModal.classList.contains('active')) {
+            closeModal(quoteModal);
           } else if (compareModal.classList.contains('active')) {
             closeModal(compareModal);
           } else if (bookingModal.classList.contains('active')) {
@@ -1656,6 +1926,272 @@
         }
       });
 
+      // ==================== BESPOKE CONFIGURATOR LOGIC ====================
+      // Danh sách file ảnh thực tế trong thư mục images/configurator/
+      // Chỉ cần thêm tên file .webp mới vào mảng này, ô màu tương ứng sẽ tự động được tạo.
+      const CONFIGURATOR_FILES = [
+        'transit-vip-da ghe.webp'
+      ];
+
+      const LEATHER_PRESETS = {
+        'da ghe': { label: 'Kem Nappa (Da ghế)', swatch: '#dfd3be' },
+        'da-ghe': { label: 'Kem Nappa (Da ghế)', swatch: '#dfd3be' },
+        cam: { label: 'Cam Hermes', swatch: '#c85a28' },
+        kem: { label: 'Kem Sáng Nappa', swatch: '#e5d8c1' },
+        den: { label: 'Đen Tuyền Obsidian', swatch: '#1c1c1e' },
+        nau: { label: 'Nâu Da Bò Saddle', swatch: '#8b5434' },
+        do: { label: 'Đỏ Bordeaux', swatch: '#6e1f27' },
+        xam: { label: 'Xám Titan', swatch: '#6b6e70' },
+        xanh: { label: 'Xanh Navy', swatch: '#1f3044' }
+      };
+
+      const PLATFORM_META = {
+        'Ford Transit 2026': {
+          title: 'FORD TRANSIT LIMOUSINE 2026',
+          refPrice: '(Tham khảo từ ~1,35 tỷ VNĐ)',
+          desc: 'Khoang hành khách 10 chỗ chế tác thủ công chuẩn thương gia trên nền Ford Transit 2026 với da Nappa cao cấp, cách âm đa lớp và hệ thống giải trí đồng bộ.',
+          bookingMatch: 'Ford Transit 2026'
+        },
+        'Hyundai Solati': {
+          title: 'HYUNDAI SOLATI LIMOUSINE 2026',
+          refPrice: '(Tham khảo từ ~1,48 tỷ VNĐ)',
+          desc: 'Không gian trần cao rộng rãi hàng đầu phân khúc trên nền Hyundai Solati, kết hợp ghế thương gia bọc da Nappa và tiện nghi nghỉ dưỡng hạng nhất.',
+          bookingMatch: 'Hyundai Solati 2026'
+        }
+      };
+
+      function parseLeatherEntry(filename) {
+        const stem = filename
+          .replace(/^transit-vip-/i, '')
+          .replace(/\.(webp|jpg|jpeg|png)$/i, '')
+          .trim();
+        const key = stem.toLowerCase();
+        const preset = LEATHER_PRESETS[key];
+        const fallbackLabel = stem
+          .replace(/[-_]+/g, ' ')
+          .replace(/\b\w/g, (ch) => ch.toUpperCase());
+        return {
+          file: filename,
+          src: 'images/configurator/' + filename,
+          key,
+          label: preset ? preset.label : fallbackLabel,
+          swatch: preset ? preset.swatch : '#cfc4b2'
+        };
+      }
+
+      const CONFIGURATOR_LEATHERS = CONFIGURATOR_FILES.map(parseLeatherEntry);
+
+      const cfgState = {
+        leather: CONFIGURATOR_LEATHERS[0] || null,
+        platform: 'Ford Transit 2026',
+        seat: 'Ghế VIP chỉnh điện',
+        fridge: 'Có tủ',
+        curtain: 'Rèm điện'
+      };
+
+      const cfgPreviewImg = document.getElementById('cfg-preview-img');
+      const cfgSwatchesEl = document.getElementById('cfg-swatches');
+      const cfgColorNameEl = document.getElementById('cfg-color-name');
+      const cfgModelTitleEl = document.getElementById('cfg-model-title');
+      const cfgModelRefPriceEl = document.getElementById('cfg-model-ref-price');
+      const cfgModelDescEl = document.getElementById('cfg-model-desc');
+      const quoteSummaryList = document.getElementById('quote-summary-list');
+      const quoteMessageText = document.getElementById('quote-message-text');
+      const quoteCopyStatus = document.getElementById('quote-copy-status');
+      let cfgFadeTimer = null;
+
+      function setConfiguratorImage(leather, immediate) {
+        if (!leather || !cfgPreviewImg) return;
+        const targetUrl = safeUrl(leather.src);
+        cfgColorNameEl.textContent = leather.label;
+        cfgPreviewImg.alt = `${cfgState.platform} — Nội thất da ${leather.label}`;
+
+        if (immediate || !cfgPreviewImg.getAttribute('src')) {
+          cfgPreviewImg.src = targetUrl;
+          cfgPreviewImg.classList.remove('is-fading');
+          return;
+        }
+
+        if (cfgFadeTimer) clearTimeout(cfgFadeTimer);
+        cfgPreviewImg.classList.add('is-fading');
+        cfgFadeTimer = setTimeout(() => {
+          const preloader = new Image();
+          preloader.onload = () => {
+            cfgPreviewImg.src = targetUrl;
+            requestAnimationFrame(() => cfgPreviewImg.classList.remove('is-fading'));
+          };
+          preloader.onerror = () => {
+            cfgPreviewImg.src = targetUrl;
+            cfgPreviewImg.classList.remove('is-fading');
+          };
+          preloader.src = targetUrl;
+        }, 160);
+      }
+
+      function renderConfiguratorSwatches() {
+        if (!cfgSwatchesEl) return;
+        cfgSwatchesEl.innerHTML = CONFIGURATOR_LEATHERS.map((item, idx) => {
+          const isActive = cfgState.leather && cfgState.leather.file === item.file;
+          return `
+            <button
+              type="button"
+              role="radio"
+              aria-checked="${isActive ? 'true' : 'false'}"
+              aria-label="Màu da ${item.label}"
+              title="${item.label}"
+              data-cfg-leather-idx="${idx}"
+              class="cfg-swatch ${isActive ? 'active' : ''}"
+              style="background-color: ${item.swatch};"
+            ></button>
+          `;
+        }).join('');
+
+        cfgSwatchesEl.querySelectorAll('[data-cfg-leather-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-cfg-leather-idx'));
+            const selected = CONFIGURATOR_LEATHERS[idx];
+            if (!selected) return;
+            const changed = !cfgState.leather || cfgState.leather.file !== selected.file;
+            cfgState.leather = selected;
+            cfgSwatchesEl.querySelectorAll('[data-cfg-leather-idx]').forEach((el) => {
+              const active = el === btn;
+              el.classList.toggle('active', active);
+              el.setAttribute('aria-checked', String(active));
+            });
+            setConfiguratorImage(selected, !changed);
+          });
+        });
+      }
+
+      function updatePlatformDisplay() {
+        const meta = PLATFORM_META[cfgState.platform] || PLATFORM_META['Ford Transit 2026'];
+        cfgModelTitleEl.textContent = meta.title;
+        cfgModelRefPriceEl.textContent = meta.refPrice;
+        cfgModelDescEl.textContent = meta.desc;
+      }
+
+      function buildQuoteText() {
+        const leatherName = cfgState.leather ? cfgState.leather.label : 'Theo tư vấn';
+        return [
+          'Chào Autokingdom Limousine, tôi muốn nhận báo giá cấu hình xe cá nhân hóa:',
+          `- Dòng xe nền: ${cfgState.platform}`,
+          `- Màu da nội thất: ${leatherName}`,
+          `- Loại ghế: ${cfgState.seat}`,
+          `- Tủ lạnh: ${cfgState.fridge}`,
+          `- Hệ thống rèm: ${cfgState.curtain}`,
+          'Vui lòng tư vấn chi tiết và thời gian hoàn thiện giúp tôi.'
+        ].join('\n');
+      }
+
+      function openQuoteModal() {
+        const leatherName = cfgState.leather ? cfgState.leather.label : 'Chưa chọn';
+        const swatchColor = cfgState.leather ? cfgState.leather.swatch : '#dfd3be';
+        const rows = [
+          { label: 'Dòng xe nền', value: cfgState.platform },
+          {
+            label: 'Màu da nội thất',
+            value: `<span class="inline-flex items-center gap-2"><span class="inline-block h-3.5 w-3.5 rounded-[2px] border border-black/25" style="background-color:${swatchColor};"></span>${leatherName}</span>`
+          },
+          { label: 'Loại ghế', value: cfgState.seat },
+          { label: 'Tủ lạnh', value: cfgState.fridge },
+          { label: 'Hệ thống rèm', value: cfgState.curtain }
+        ];
+
+        quoteSummaryList.innerHTML = rows.map((row) => `
+          <div class="flex items-center justify-between gap-4 py-3">
+            <span class="font-display text-[11px] uppercase tracking-[0.14em] text-[#666662]">${row.label}</span>
+            <span class="text-right font-medium text-[#111111]">${row.value}</span>
+          </div>
+        `).join('');
+
+        quoteMessageText.value = buildQuoteText();
+        quoteCopyStatus.textContent = '';
+        openModal(quoteModal);
+        document.getElementById('close-quote-modal').focus();
+      }
+
+      async function copyQuoteToClipboard() {
+        const text = quoteMessageText.value;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            quoteMessageText.focus();
+            quoteMessageText.select();
+            document.execCommand('copy');
+          }
+          quoteCopyStatus.textContent = 'Đã sao chép cấu hình! Bạn có thể dán trực tiếp vào khung chat Zalo.';
+          return true;
+        } catch (_err) {
+          quoteMessageText.focus();
+          quoteMessageText.select();
+          quoteCopyStatus.textContent = 'Vui lòng nhấn Ctrl+C để sao chép nội dung trên.';
+          return false;
+        }
+      }
+
+      function initConfigurator() {
+        // Bind option groups
+        document.querySelectorAll('[data-cfg-group]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const group = btn.getAttribute('data-cfg-group');
+            const val = btn.getAttribute('data-cfg-value');
+            cfgState[group] = val;
+
+            document.querySelectorAll(`[data-cfg-group="${group}"]`).forEach((sibling) => {
+              const isSelected = sibling === btn;
+              sibling.classList.toggle('active', isSelected);
+              sibling.setAttribute('aria-checked', String(isSelected));
+            });
+
+            if (group === 'platform') {
+              updatePlatformDisplay();
+            }
+          });
+        });
+
+        // Preload all configurator images for smooth instant crossfade
+        CONFIGURATOR_LEATHERS.forEach((item) => {
+          const img = new Image();
+          img.src = safeUrl(item.src);
+        });
+
+        renderConfiguratorSwatches();
+        updatePlatformDisplay();
+        if (cfgState.leather) {
+          setConfiguratorImage(cfgState.leather, true);
+        }
+
+        // Quote modal triggers
+        document.getElementById('cfg-quote-btn').addEventListener('click', openQuoteModal);
+        document.getElementById('close-quote-modal').addEventListener('click', () => closeModal(quoteModal));
+        quoteModal.addEventListener('click', (e) => {
+          if (e.target === quoteModal) closeModal(quoteModal);
+        });
+        document.getElementById('quote-copy-btn').addEventListener('click', copyQuoteToClipboard);
+        document.getElementById('quote-zalo-btn').addEventListener('click', async () => {
+          await copyQuoteToClipboard();
+          window.open('https://zalo.me/0814222344', '_blank', 'noopener,noreferrer');
+        });
+
+        // Booking CTA pre-fills the selected platform and opens the existing booking modal
+        document.getElementById('cfg-book-btn').addEventListener('click', () => {
+          const meta = PLATFORM_META[cfgState.platform] || PLATFORM_META['Ford Transit 2026'];
+          const selectEl = document.getElementById('book-model');
+          if (selectEl) {
+            const matchedOpt = Array.from(selectEl.options).find((opt) =>
+              opt.value.includes(meta.bookingMatch)
+            );
+            if (matchedOpt) {
+              selectEl.value = matchedOpt.value;
+            }
+          }
+          bookingForm.classList.remove('hidden');
+          bookingSuccess.classList.add('hidden');
+          openModal(bookingModal);
+        });
+      }
+
       // Close support popover when clicking outside
       document.addEventListener('click', (e) => {
         if (!supportPopover.classList.contains('hidden') &&
@@ -1669,6 +2205,7 @@
       renderModels();
       renderCompareTable();
       updateFinanceCalc();
+      initConfigurator();
     })();
   </script>
 </body>
