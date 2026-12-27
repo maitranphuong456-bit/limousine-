@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cá Nhân Hóa Xe Theo Yêu Cầu | AUTOKINGDOM LIMOUSINE</title>
+  <link rel="icon" type="image/png" href="images/logo-shield-gold.png" />
   <meta name="description" content="Trải nghiệm studio cá nhân hóa nội thất Ford Transit 18 & Hyundai Solati Limousine theo phong cách riêng tại Autokingdom Limousine." />
 
   <!-- Google Fonts: Montserrat & Be Vietnam Pro (with graceful system fallbacks) -->
@@ -70,7 +71,7 @@
     .studio-header-inner {
       max-width: 1440px;
       margin: 0 auto;
-      padding: 15px 40px;
+      padding: 10px 40px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -97,21 +98,23 @@
     }
     .brand-mark {
       display: flex;
-      align-items: baseline;
-      gap: 10px;
+      align-items: center;
       font-family: var(--font-display);
+      opacity: 0.95;
+      transition: opacity 0.2s ease;
     }
-    .brand-mark-main {
-      font-size: 14px;
-      font-weight: 500;
-      letter-spacing: 0.28em;
-      color: #ffffff;
+    .brand-mark:hover {
+      opacity: 1;
     }
-    .brand-mark-sub {
-      font-size: 12px;
-      font-weight: 200;
-      letter-spacing: 0.34em;
-      color: rgba(255, 255, 255, 0.72);
+    .brand-logo-img {
+      height: 46px;
+      width: auto;
+      display: block;
+    }
+    .brand-logo-img-footer {
+      height: 44px;
+      width: auto;
+      display: block;
     }
     .header-meta {
       display: flex;
@@ -896,9 +899,8 @@
         <span>Quay lại Trang chủ</span>
       </a>
 
-      <a href="index.html" class="brand-mark">
-        <span class="brand-mark-main">AUTOKINGDOM</span>
-        <span class="brand-mark-sub">LIMOUSINE</span>
+      <a href="index.html" class="brand-mark" aria-label="AUTOKINGDOM LIMOUSINE - Trang chủ">
+        <img src="images/logo-autokingdom.png" alt="AUTOKINGDOM LIMOUSINE" decoding="async" class="brand-logo-img" />
       </a>
 
       <div class="header-meta">
@@ -1061,10 +1063,9 @@
   <!-- ==================== FOOTER ==================== -->
   <footer class="studio-footer">
     <div class="studio-footer-inner">
-      <div class="brand-mark" style="display:flex;">
-        <span class="brand-mark-main">AUTOKINGDOM</span>
-        <span class="brand-mark-sub">LIMOUSINE</span>
-      </div>
+      <a href="index.html" class="brand-mark" style="display:flex;" aria-label="AUTOKINGDOM LIMOUSINE">
+        <img src="images/logo-autokingdom.png" alt="AUTOKINGDOM LIMOUSINE" loading="lazy" decoding="async" class="brand-logo-img-footer" />
+      </a>
       <div class="footer-links">
         <a href="index.html">Trang chủ</a>
         <a href="https://zalo.me/0814222344" target="_blank" rel="noopener noreferrer">Zalo tư vấn</a>
