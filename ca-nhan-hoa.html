@@ -63,9 +63,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background-color: rgba(8, 8, 8, 0.96);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background-color: #080808;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       color: #ffffff;
     }
@@ -204,19 +202,24 @@
       aspect-ratio: 16 / 10;
       overflow: hidden;
       border: 1px solid var(--line);
-      background: linear-gradient(180deg, #1b1b1a 0%, #111110 55%, #0a0a09 100%);
+      background: radial-gradient(ellipse at 50% 45%, #242422 0%, #121211 65%, #0a0a09 100%);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+      contain: layout paint;
     }
-    .stage-ambient {
+    .stage-loading-bar {
       position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform: scale(1.12);
-      opacity: 0.24;
-      filter: blur(26px) saturate(0.8);
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      z-index: 6;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+      opacity: 0;
       pointer-events: none;
+      transition: opacity 0.15s ease;
+    }
+    .stage-loading-bar.is-loading {
+      opacity: 1;
     }
     .stage-img {
       position: relative;
@@ -227,10 +230,11 @@
       object-position: center;
       display: block;
       cursor: zoom-in;
-      transition: opacity 0.28s ease;
+      will-change: opacity;
+      transition: opacity 0.16s ease;
     }
     .stage-img.is-fading {
-      opacity: 0;
+      opacity: 0.35;
     }
     .stage-spec-badge {
       position: absolute;
@@ -238,8 +242,7 @@
       left: 14px;
       z-index: 5;
       border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(8, 8, 8, 0.68);
-      backdrop-filter: blur(10px);
+      background: rgba(8, 8, 8, 0.82);
       padding: 6px 12px;
       font-family: var(--font-display);
       font-size: 10px;
@@ -258,8 +261,7 @@
       align-items: center;
       gap: 8px;
       border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(8, 8, 8, 0.78);
-      backdrop-filter: blur(10px);
+      background: rgba(8, 8, 8, 0.86);
       padding: 6px 13px;
       font-size: 11px;
       font-weight: 300;
@@ -284,8 +286,7 @@
       align-items: center;
       gap: 7px;
       border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(8, 8, 8, 0.72);
-      backdrop-filter: blur(10px);
+      background: rgba(8, 8, 8, 0.82);
       padding: 7px 12px;
       font-family: var(--font-display);
       font-size: 10px;
@@ -368,10 +369,7 @@
       pointer-events: none;
       user-select: none;
     }
-    .crop-leather-left { object-position: left center; transform: scale(1.25); }
-    .crop-leather-center { object-position: center center; transform: scale(1.25); }
-    .crop-leather-smooth { object-position: center center; transform: scale(1.5); }
-    .crop-wood { object-position: 50% 62%; transform: scale(1.85); }
+    .crop-swatch { object-position: center center; }
 
     .swatch-selected-name {
       margin-top: 13px;
@@ -601,11 +599,10 @@
       justify-content: center;
       padding: 16px;
       background-color: rgba(5, 5, 5, 0.88);
-      backdrop-filter: blur(8px);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.2s ease, visibility 0.2s ease;
+      transition: opacity 0.18s ease, visibility 0.18s ease;
     }
     .modal-backdrop.active {
       opacity: 1;
@@ -930,8 +927,8 @@
       <section class="visual-col" aria-label="Xem trước phối cảnh nội thất">
         <!-- Fixed 16/10 Stage Frame -->
         <div class="stage-frame">
-          <img id="stage-ambient-img" src="" alt="" aria-hidden="true" class="stage-ambient" />
-          <img id="stage-main-img" src="" alt="Phối cảnh nội thất Autokingdom Limousine" class="stage-img" />
+          <div id="stage-loading-bar" class="stage-loading-bar" aria-hidden="true"></div>
+          <img id="stage-main-img" src="" alt="Phối cảnh nội thất Autokingdom Limousine" fetchpriority="high" decoding="async" class="stage-img" />
 
           <div id="stage-spec-badge" class="stage-spec-badge">
             Ford Transit 18 · Trần Basic · Ghế AK01
@@ -1179,15 +1176,15 @@
       };
 
       const LEATHERS = [
-        { id: 'micro_chp01', label: 'Micro CHP01', swatch: 'images/swatches/da_micro_chp01.jpg', cropClass: 'crop-leather-left' },
-        { id: 'micro_st2019', label: 'Micro ST2019', swatch: 'images/swatches/da_micro_st2019.jpg', cropClass: 'crop-leather-center' },
-        { id: 'vario_02', label: 'Vario 02', swatch: 'images/swatches/da_vario_02.jpg', cropClass: 'crop-leather-smooth' }
+        { id: 'micro_chp01', label: 'Micro CHP01', swatch: 'images/swatches/da_micro_chp01.jpg', cropClass: 'crop-swatch' },
+        { id: 'micro_st2019', label: 'Micro ST2019', swatch: 'images/swatches/da_micro_st2019.jpg', cropClass: 'crop-swatch' },
+        { id: 'vario_02', label: 'Vario 02', swatch: 'images/swatches/da_vario_02.jpg', cropClass: 'crop-swatch' }
       ];
 
       const WOODS = [
-        { id: 'limlao', label: 'Gỗ Lim Lào', swatch: 'images/swatches/sondago_limlao.jpg', cropClass: 'crop-wood' },
-        { id: 'munden', label: 'Gỗ Mun Đen', swatch: 'images/swatches/sondago_munden.jpg', cropClass: 'crop-wood' },
-        { id: 'trotri', label: 'Gỗ Trơ Tri', swatch: 'images/swatches/sondago_trotri.jpg', cropClass: 'crop-wood' }
+        { id: 'limlao', label: 'Gỗ Lim Lào', swatch: 'images/swatches/sondago_limlao.jpg', cropClass: 'crop-swatch' },
+        { id: 'munden', label: 'Gỗ Mun Đen', swatch: 'images/swatches/sondago_munden.jpg', cropClass: 'crop-swatch' },
+        { id: 'trotri', label: 'Gỗ Trơ Tri', swatch: 'images/swatches/sondago_trotri.jpg', cropClass: 'crop-swatch' }
       ];
 
       const BASE_FALLBACKS = {
@@ -1212,7 +1209,7 @@
       };
 
       const stageMainImg = document.getElementById('stage-main-img');
-      const stageAmbientImg = document.getElementById('stage-ambient-img');
+      const stageLoadingBar = document.getElementById('stage-loading-bar');
       const stageSpecBadge = document.getElementById('stage-spec-badge');
       const stageFallbackNote = document.getElementById('stage-fallback-note');
       const leatherSwatchesEl = document.getElementById('leather-swatches');
@@ -1240,6 +1237,7 @@
       let activeRenderToken = 0;
       let fadeTimer = null;
       let currentDisplayUrl = '';
+      const decodedCache = new Set();
 
       function getLeatherObj() { return LEATHERS.find((x) => x.id === state.da) || LEATHERS[0]; }
       function getWoodObj() { return WOODS.find((x) => x.id === state.go) || WOODS[0]; }
@@ -1257,24 +1255,50 @@
         return list;
       }
 
-      function probeImage(url) {
+      function loadAndDecode(url) {
+        if (decodedCache.has(url)) return Promise.resolve(url);
         return new Promise((resolve, reject) => {
           const img = new Image();
-          img.onload = () => resolve(url);
+          img.decoding = 'async';
+          img.onload = () => {
+            decodedCache.add(url);
+            resolve(url);
+          };
           img.onerror = () => reject(url);
           img.src = url;
+        });
+      }
+
+      function prefetchNeighbors() {
+        const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 500));
+        idle(() => {
+          const urls = [];
+          WOODS.forEach((w) => {
+            if (w.id !== state.go) urls.push(`images/configurator/${state.xe}_${state.tran}_${state.ghe}_${state.da}_${w.id}.webp`);
+          });
+          LEATHERS.forEach((l) => {
+            if (l.id !== state.da) urls.push(`images/configurator/${state.xe}_${state.tran}_${state.ghe}_${l.id}_${state.go}.webp`);
+          });
+          urls.forEach((u) => {
+            if (!decodedCache.has(u)) {
+              const p = new Image();
+              p.decoding = 'async';
+              p.onload = () => decodedCache.add(u);
+              p.src = u;
+            }
+          });
         });
       }
 
       async function resolveStageImage() {
         const exactUrl = getExactImagePath();
         try {
-          await probeImage(exactUrl);
+          await loadAndDecode(exactUrl);
           return { url: exactUrl, isFallback: false };
         } catch (_err) {
           for (const fallbackUrl of getFallbackCandidates()) {
             try {
-              await probeImage(fallbackUrl);
+              await loadAndDecode(fallbackUrl);
               return { url: fallbackUrl, isFallback: true };
             } catch (_nextErr) {}
           }
@@ -1297,8 +1321,8 @@
 
         if (immediate || !stageMainImg.getAttribute('src')) {
           stageMainImg.src = url;
-          stageAmbientImg.src = url;
           stageMainImg.classList.remove('is-fading');
+          prefetchNeighbors();
           return;
         }
 
@@ -1306,15 +1330,21 @@
         stageMainImg.classList.add('is-fading');
         fadeTimer = setTimeout(() => {
           stageMainImg.src = url;
-          stageAmbientImg.src = url;
           requestAnimationFrame(() => stageMainImg.classList.remove('is-fading'));
-        }, 150);
+          prefetchNeighbors();
+        }, 70);
       }
 
       async function updateStageVisual(immediate) {
         const token = ++activeRenderToken;
+        const exactUrl = getExactImagePath();
+        const isCached = decodedCache.has(exactUrl);
+        if (!isCached && !immediate) {
+          stageLoadingBar.classList.add('is-loading');
+        }
         const { url, isFallback } = await resolveStageImage();
         if (token !== activeRenderToken) return;
+        stageLoadingBar.classList.remove('is-loading');
         applyImageWithFade(url, isFallback, immediate);
       }
 
@@ -1517,13 +1547,6 @@
         if (lightboxModal.classList.contains('active')) closeModal(lightboxModal);
         else if (quoteModal.classList.contains('active')) closeModal(quoteModal);
         else if (bookingModal.classList.contains('active')) closeModal(bookingModal);
-      });
-
-      LEATHERS.forEach((l) => {
-        WOODS.forEach((w) => {
-          const img = new Image();
-          img.src = `images/configurator/ford18_basic_ak01_${l.id}_${w.id}.webp`;
-        });
       });
 
       renderSwatchRow(leatherSwatchesEl, LEATHERS, 'da', 'Màu da');

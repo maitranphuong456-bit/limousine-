@@ -111,13 +111,9 @@
       color: #ffffff;
     }
 
-    /* Hero slow subtle zoom */
-    @keyframes heroScale {
-      0% { transform: scale(1.03); }
-      100% { transform: scale(1.09); }
-    }
+    /* Hero clean static framing (no continuous GPU repaint) */
     .hero-bg-animate {
-      animation: heroScale 22s ease-in-out infinite alternate;
+      transform: none;
     }
 
     /* Mouse scroll wheel pulse */
@@ -130,11 +126,9 @@
       animation: mouseWheel 1.9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
     }
 
-    /* Header transition */
+    /* Header transition (solid dark without expensive backdrop-filter blur) */
     #site-header.scrolled {
-      background-color: rgba(5, 5, 5, 0.94);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background-color: rgba(5, 5, 5, 0.96);
       border-bottom-color: rgba(255, 255, 255, 0.12);
     }
 
@@ -280,7 +274,7 @@
             <span class="text-[10px] opacity-70">▾</span>
           </button>
           <div class="nav-dropdown absolute right-0 top-full pt-4">
-            <div class="w-[620px] border border-white/15 bg-[#0a0a0a]/95 p-6 shadow-2xl backdrop-blur-xl">
+            <div class="w-[620px] border border-white/15 bg-[#0a0a0a]/98 p-6 shadow-2xl">
               <div class="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
                 <span class="font-display text-[10px] uppercase tracking-[0.26em] text-white/50">Bộ sưu tập Limousine 10 chỗ</span>
                 <a href="#models" class="text-[11px] font-light tracking-wider text-white/70 hover:text-white">Xem tất cả →</a>
@@ -304,17 +298,11 @@
             <span class="text-[10px] opacity-70">▾</span>
           </button>
           <div class="nav-dropdown absolute right-0 top-full pt-4">
-            <div class="w-72 border border-white/15 bg-[#0a0a0a]/95 p-5 shadow-2xl backdrop-blur-xl">
+            <div class="w-72 border border-white/15 bg-[#0a0a0a]/98 p-5 shadow-2xl">
               <ul class="space-y-1">
                 <li>
                   <button type="button" data-open-compare class="flex w-full items-center justify-between px-3 py-2.5 text-left text-xs font-light tracking-wider text-white/80 transition-colors hover:bg-white/5 hover:text-white">
                     <span>So sánh 4 dòng xe</span>
-                    <span class="text-white/40">→</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-open-finance class="flex w-full items-center justify-between px-3 py-2.5 text-left text-xs font-light tracking-wider text-white/80 transition-colors hover:bg-white/5 hover:text-white">
-                    <span>Ước tính trả góp</span>
                     <span class="text-white/40">→</span>
                   </button>
                 </li>
@@ -342,7 +330,7 @@
             <span class="text-[10px] opacity-70">▾</span>
           </button>
           <div class="nav-dropdown absolute right-0 top-full pt-4">
-            <div class="w-72 border border-white/15 bg-[#0a0a0a]/95 p-5 shadow-2xl backdrop-blur-xl">
+            <div class="w-72 border border-white/15 bg-[#0a0a0a]/98 p-5 shadow-2xl">
               <ul class="space-y-1">
                 <li>
                   <a href="#services" class="flex w-full items-center justify-between px-3 py-2.5 text-xs font-light tracking-wider text-white/80 transition-colors hover:bg-white/5 hover:text-white">
@@ -374,7 +362,7 @@
             <span class="text-[10px] opacity-70">▾</span>
           </button>
           <div class="nav-dropdown absolute right-0 top-full pt-4">
-            <div class="w-72 border border-white/15 bg-[#0a0a0a]/95 p-5 shadow-2xl backdrop-blur-xl">
+            <div class="w-72 border border-white/15 bg-[#0a0a0a]/98 p-5 shadow-2xl">
               <ul class="space-y-1">
                 <li>
                   <a href="#craftsmanship" class="flex w-full items-center justify-between px-3 py-2.5 text-xs font-light tracking-wider text-white/80 transition-colors hover:bg-white/5 hover:text-white">
@@ -403,7 +391,7 @@
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="mobile-menu" class="hidden border-t border-white/10 bg-[#080808]/95 px-6 py-6 backdrop-blur-xl lg:hidden">
+    <div id="mobile-menu" class="hidden border-t border-white/10 bg-[#080808] px-6 py-6 lg:hidden">
       <div class="space-y-5">
         <div>
           <p class="mb-3 font-display text-[10px] uppercase tracking-[0.26em] text-white/45">Mẫu xe Limousine</p>
@@ -414,8 +402,7 @@
         <div class="grid grid-cols-2 gap-2 border-t border-white/10 pt-4 text-xs font-light tracking-wider text-white/80">
           <a href="ca-nhan-hoa.html" class="mobile-nav-link border border-white/15 px-3 py-2.5 hover:border-white/50">Cá nhân hóa xe</a>
           <button type="button" data-open-compare class="border border-white/15 px-3 py-2.5 text-left hover:border-white/50">So sánh 4 dòng xe</button>
-          <button type="button" data-open-finance class="border border-white/15 px-3 py-2.5 text-left hover:border-white/50">Ước tính trả góp</button>
-          <a href="#services" class="mobile-nav-link border border-white/15 px-3 py-2.5 hover:border-white/50">Dịch vụ &amp; Hỗ trợ</a>
+          <a href="#services" class="mobile-nav-link col-span-2 border border-white/15 px-3 py-2.5 hover:border-white/50">Dịch vụ &amp; Hỗ trợ</a>
         </div>
         <div class="flex flex-col gap-3 border-t border-white/10 pt-4">
           <button type="button" data-open-booking class="btn-lexus w-full py-3">Đặt lịch xem xe</button>
@@ -434,6 +421,8 @@
       <img
         src="assets/ford%2018%20premium/pictures%202/QJMC0292.JPG"
         alt="Ford Transit 2026 Premium 10-Seat Limousine - Autokingdom Limousine"
+        fetchpriority="high"
+        decoding="async"
         class="hero-bg-animate h-full w-full object-cover object-center"
       />
       <!-- Left-side dark gradient overlay so typography stands out -->
@@ -536,13 +525,13 @@
             Tự tay phối màu da nội thất (Micro CHP01, Micro ST2019, Vario 02), sơn giả gỗ (Gỗ Lim Lào, Gỗ Mun Đen, Gỗ Trơ Tri), gói trần xe, kiểu ghế AK01/AK02 cùng tiện nghi tủ lạnh và rèm cửa theo phong cách riêng.
           </p>
           <div class="mt-7 flex flex-wrap items-center gap-3">
-            <span class="inline-block h-8 w-8 overflow-hidden rounded-[2px] border border-black/20"><img src="images/swatches/da_micro_chp01.jpg" alt="Da Micro CHP01" class="h-full w-full object-cover object-left scale-125" /></span>
-            <span class="inline-block h-8 w-8 overflow-hidden rounded-[2px] border border-black/20"><img src="images/swatches/da_micro_st2019.jpg" alt="Da Micro ST2019" class="h-full w-full object-cover scale-125" /></span>
-            <span class="inline-block h-8 w-8 overflow-hidden rounded-[2px] border border-black/20"><img src="images/swatches/da_vario_02.jpg" alt="Da Vario 02" class="h-full w-full object-cover scale-150" /></span>
+            <span class="inline-block h-8 w-8 overflow-hidden rounded-[2px] border border-black/20"><img src="images/swatches/da_micro_chp01.jpg" alt="Da Micro CHP01" loading="lazy" decoding="async" class="h-full w-full object-cover" /></span>
+            <span class="inline-block h-8 w-8 overflow-hidden rounded-[2px] border border-black/20"><img src="images/swatches/da_micro_st2019.jpg" alt="Da Micro ST2019" loading="lazy" decoding="async" class="h-full w-full object-cover" /></span>
+            <span class="inline-block h-8 w-8 overflow-hidden rounded-[2px] border border-black/20"><img src="images/swatches/da_vario_02.jpg" alt="Da Vario 02" loading="lazy" decoding="async" class="h-full w-full object-cover" /></span>
             <span class="mx-1 h-5 w-px bg-[#d4d4ce]" aria-hidden="true"></span>
-            <span class="inline-block h-8 w-8 overflow-hidden rounded-[2px] border border-black/20"><img src="images/swatches/sondago_limlao.jpg" alt="Gỗ Lim Lào" class="h-full w-full object-cover object-[50%_62%] scale-[1.85]" /></span>
-            <span class="inline-block h-8 w-8 overflow-hidden rounded-[2px] border border-black/20"><img src="images/swatches/sondago_munden.jpg" alt="Gỗ Mun Đen" class="h-full w-full object-cover object-[50%_62%] scale-[1.85]" /></span>
-            <span class="inline-block h-8 w-8 overflow-hidden rounded-[2px] border border-black/20"><img src="images/swatches/sondago_trotri.jpg" alt="Gỗ Trơ Tri" class="h-full w-full object-cover object-[50%_62%] scale-[1.85]" /></span>
+            <span class="inline-block h-8 w-8 overflow-hidden rounded-[2px] border border-black/20"><img src="images/swatches/sondago_limlao.jpg" alt="Gỗ Lim Lào" loading="lazy" decoding="async" class="h-full w-full object-cover" /></span>
+            <span class="inline-block h-8 w-8 overflow-hidden rounded-[2px] border border-black/20"><img src="images/swatches/sondago_munden.jpg" alt="Gỗ Mun Đen" loading="lazy" decoding="async" class="h-full w-full object-cover" /></span>
+            <span class="inline-block h-8 w-8 overflow-hidden rounded-[2px] border border-black/20"><img src="images/swatches/sondago_trotri.jpg" alt="Gỗ Trơ Tri" loading="lazy" decoding="async" class="h-full w-full object-cover" /></span>
           </div>
           <div class="mt-9 flex flex-wrap gap-3">
             <a
@@ -726,7 +715,6 @@
           <a href="#models" class="hover:text-white">Mẫu xe</a>
           <a href="ca-nhan-hoa.html" class="hover:text-white">Cá nhân hóa</a>
           <button type="button" data-open-compare class="hover:text-white">So sánh 4 dòng xe</button>
-          <button type="button" data-open-finance class="hover:text-white">Ước tính trả góp</button>
           <a href="#services" class="hover:text-white">Dịch vụ</a>
           <button type="button" data-open-booking class="hover:text-white">Đặt lịch xem xe</button>
         </div>
@@ -739,7 +727,7 @@
   </footer>
 
   <!-- ==================== VEHICLE DETAIL MODAL ==================== -->
-  <div id="vehicle-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-3 backdrop-blur-md sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div id="vehicle-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="relative flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden border border-white/15 bg-[#0c0c0c] shadow-2xl">
       <!-- Modal Header Bar -->
       <div class="flex items-center justify-between border-b border-white/10 px-6 py-4 sm:px-8">
@@ -880,7 +868,7 @@
   </div>
 
   <!-- ==================== COMPARE 4 MODELS MODAL ==================== -->
-  <div id="compare-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-3 backdrop-blur-md sm:p-6" role="dialog" aria-modal="true" aria-label="So sánh 4 dòng xe">
+  <div id="compare-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-3 sm:p-6" role="dialog" aria-modal="true" aria-label="So sánh 4 dòng xe">
     <div class="relative flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden border border-white/15 bg-[#0c0c0c]">
       <div class="flex items-center justify-between border-b border-white/10 px-6 py-5 sm:px-8">
         <div>
@@ -902,7 +890,7 @@
   </div>
 
   <!-- ==================== BOOKING MODAL ==================== -->
-  <div id="booking-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4 backdrop-blur-md" role="dialog" aria-modal="true" aria-label="Đặt lịch xem xe">
+  <div id="booking-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4" role="dialog" aria-modal="true" aria-label="Đặt lịch xem xe">
     <div class="relative w-full max-w-xl border border-white/15 bg-[#0c0c0c] p-6 sm:p-10">
       <div class="flex items-start justify-between border-b border-white/10 pb-5">
         <div>
@@ -954,75 +942,6 @@
           <a href="https://zalo.me/0814222344" target="_blank" rel="noopener noreferrer" class="btn-lexus">Kết nối Zalo ngay</a>
           <button id="booking-reset" type="button" class="border border-white/25 px-6 py-3 font-display text-[11px] uppercase tracking-[0.2em] text-white/75 hover:border-white hover:text-white">Đóng</button>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== FINANCE CALCULATOR MODAL ==================== -->
-  <div id="finance-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4 backdrop-blur-md" role="dialog" aria-modal="true" aria-label="Ước tính trả góp">
-    <div class="relative w-full max-w-xl border border-white/15 bg-[#0c0c0c] p-6 sm:p-10">
-      <div class="flex items-start justify-between border-b border-white/10 pb-5">
-        <div>
-          <p class="font-display text-[10px] font-light uppercase tracking-[0.28em] text-white/50">Giá xe &amp; Công cụ</p>
-          <h3 class="mt-1.5 font-display text-xl font-light uppercase tracking-[0.16em] text-white">ƯỚC TÍNH TRẢ GÓP</h3>
-        </div>
-        <button id="close-finance-modal" type="button" aria-label="Đóng ước tính" class="flex h-9 w-9 items-center justify-center border border-white/20 text-white/80 transition-colors hover:border-white hover:bg-white hover:text-black">
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18" />
-          </svg>
-        </button>
-      </div>
-
-      <div class="mt-6 space-y-5">
-        <div>
-          <label for="fin-model" class="block font-display text-[10px] uppercase tracking-[0.22em] text-white/60">Chọn dòng xe</label>
-          <select id="fin-model" class="mt-2 w-full border border-white/20 bg-black px-4 py-3 text-sm font-light text-white focus:border-white focus:outline-none">
-            <option value="1500000000">Ford Transit 2026 Premium (~1,50 tỷ VNĐ)</option>
-            <option value="1350000000">Ford Transit 2026 Basic (~1,35 tỷ VNĐ)</option>
-            <option value="1650000000">Hyundai Solati 2026 Premium (~1,65 tỷ VNĐ)</option>
-            <option value="1480000000">Hyundai Solati 2026 Basic (~1,48 tỷ VNĐ)</option>
-          </select>
-        </div>
-
-        <div class="grid grid-cols-2 gap-4">
-          <div>
-            <label for="fin-down" class="block font-display text-[10px] uppercase tracking-[0.22em] text-white/60">Trả trước (%)</label>
-            <select id="fin-down" class="mt-2 w-full border border-white/20 bg-black px-4 py-3 text-sm font-light text-white focus:border-white focus:outline-none">
-              <option value="20">20%</option>
-              <option value="30" selected>30%</option>
-              <option value="40">40%</option>
-              <option value="50">50%</option>
-            </select>
-          </div>
-          <div>
-            <label for="fin-years" class="block font-display text-[10px] uppercase tracking-[0.22em] text-white/60">Thời hạn vay</label>
-            <select id="fin-years" class="mt-2 w-full border border-white/20 bg-black px-4 py-3 text-sm font-light text-white focus:border-white focus:outline-none">
-              <option value="3">3 năm (36 tháng)</option>
-              <option value="5" selected>5 năm (60 tháng)</option>
-              <option value="7">7 năm (84 tháng)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="border border-white/15 bg-black p-6">
-          <div class="flex items-center justify-between text-xs font-light text-white/65">
-            <span>Trả trước dự kiến</span>
-            <span id="fin-down-amount" class="text-white">450.000.000 VNĐ</span>
-          </div>
-          <div class="mt-3 flex items-center justify-between text-xs font-light text-white/65">
-            <span>Số tiền vay ngân hàng</span>
-            <span id="fin-loan-amount" class="text-white">1.050.000.000 VNĐ</span>
-          </div>
-          <div class="mt-5 flex items-baseline justify-between border-t border-white/10 pt-4">
-            <span class="font-display text-[11px] uppercase tracking-[0.2em] text-white/60">Trả hàng tháng (ước tính)</span>
-            <span id="fin-monthly" class="font-display text-xl font-light tracking-wider text-white">~21.500.000 VNĐ</span>
-          </div>
-          <p class="mt-3 text-[11px] font-light italic text-white/45">* Lãi suất tham khảo 8,5%/năm. Liên hệ chuyên viên để nhận bảng tính chi tiết theo ngân hàng.</p>
-        </div>
-
-        <a href="https://zalo.me/0814222344" target="_blank" rel="noopener noreferrer" class="btn-lexus w-full">
-          NHẬN BÁO GIÁ CHI TIẾT QUA ZALO
-        </a>
       </div>
     </div>
   </div>
@@ -1230,7 +1149,7 @@
             'assets/solati 16 premium/pictures 4/2aoborluejv9ompl8otjx2lj71fbpksl9v9gue246.jpg',
             'assets/solati 16 premium/pictures 4/2aoborluejv9ompl8otjx2vv0cp7ei60imwi3ixg8.jpg',
             'assets/solati 16 premium/pictures 4/2aoborluejvbpblie1lvnndbfcja6wywjix52u4m10.jpg',
-            'assets/solati 16 premium/pictures 4/2aoborluejvbpblie1lvnnzffigo1cqacxku8wmc5.jpg',
+            'images/configurator/base/solati_premium_ak01.jpg',
             'assets/solati 16 premium/pictures 4/2aoborluekohdblxlyw8yc4mx7dtfs4nbomrvvtg2.jpg'
           ]
         },
@@ -1246,11 +1165,11 @@
           ceilingStyle: 'Trần LED hiện đại & hệ đèn đọc sách riêng',
           entertainment: 'TV Sony 32" + Hệ thống loa Alpine',
           description: 'Thiết kế ghế bọc da nâu Camel xếp ly mềm mại, băng sau ngả phẳng thành giường rộng rãi cùng rèm điện, tủ lạnh Alpicool và hệ thống giải trí trọn vẹn cho mọi chuyến công tác hay du lịch gia đình.',
-          cover: 'assets/solati 16 basic/pictures 3/IMG_7349.JPG',
+          cover: 'images/configurator/base/solati_basic_ak01.jpg',
           videoSrc: '', // Thư mục assets/solati 16 basic/videos 3/ hiện chưa có tệp MP4
           videoFolder: 'assets/solati 16 basic/videos 3/',
           images: [
-            'assets/solati 16 basic/pictures 3/IMG_7349.JPG',
+            'images/configurator/base/solati_basic_ak01.jpg',
             'assets/solati 16 basic/pictures 3/IMG_7348.JPG',
             'assets/solati 16 basic/pictures 3/IMG_7347.JPG',
             'assets/solati 16 basic/pictures 3/IMG_7350.JPG',
@@ -1264,7 +1183,6 @@
 
       // Helpers
       const safeUrl = (path) => encodeURI(path);
-      const formatVnd = (n) => Math.round(n).toLocaleString('vi-VN') + ' VNĐ';
 
       // State
       let activeVehicle = null;
@@ -1281,14 +1199,13 @@
       const lightboxModal = document.getElementById('lightbox-modal');
       const compareModal = document.getElementById('compare-modal');
       const bookingModal = document.getElementById('booking-modal');
-      const financeModal = document.getElementById('finance-modal');
       const quoteModal = document.getElementById('quote-modal');
 
       function lockBodyScroll() {
         document.body.style.overflow = 'hidden';
       }
       function unlockBodyScrollIfNoModal() {
-        const anyOpen = [vehicleModal, lightboxModal, compareModal, bookingModal, financeModal, quoteModal]
+        const anyOpen = [vehicleModal, lightboxModal, compareModal, bookingModal, quoteModal]
           .some((el) => el.classList.contains('active'));
         if (!anyOpen) {
           document.body.style.overflow = '';
@@ -1670,25 +1587,6 @@
         a.addEventListener('click', closeMobileMenu);
       });
 
-      // Finance Calculator
-      const finModel = document.getElementById('fin-model');
-      const finDown = document.getElementById('fin-down');
-      const finYears = document.getElementById('fin-years');
-      function updateFinanceCalc() {
-        const price = Number(finModel.value);
-        const downPct = Number(finDown.value) / 100;
-        const months = Number(finYears.value) * 12;
-        const downAmt = price * downPct;
-        const loanAmt = price - downAmt;
-        const r = 0.085 / 12;
-        const monthly = (loanAmt * r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
-
-        document.getElementById('fin-down-amount').textContent = formatVnd(downAmt);
-        document.getElementById('fin-loan-amount').textContent = formatVnd(loanAmt);
-        document.getElementById('fin-monthly').textContent = '~' + formatVnd(monthly);
-      }
-      [finModel, finDown, finYears].forEach((el) => el.addEventListener('change', updateFinanceCalc));
-
       // Booking Form
       const bookingForm = document.getElementById('booking-form');
       const bookingSuccess = document.getElementById('booking-success');
@@ -1782,17 +1680,6 @@
         if (e.target === bookingModal) closeModal(bookingModal);
       });
 
-      document.querySelectorAll('[data-open-finance]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          updateFinanceCalc();
-          openModal(financeModal);
-        });
-      });
-      document.getElementById('close-finance-modal').addEventListener('click', () => closeModal(financeModal));
-      financeModal.addEventListener('click', (e) => {
-        if (e.target === financeModal) closeModal(financeModal);
-      });
-
       // Keyboard navigation (ESC, Left/Right arrows)
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
@@ -1806,8 +1693,6 @@
             closeModal(compareModal);
           } else if (bookingModal.classList.contains('active')) {
             closeModal(bookingModal);
-          } else if (financeModal.classList.contains('active')) {
-            closeModal(financeModal);
           } else if (!supportPopover.classList.contains('hidden')) {
             setSupportOpen(false);
           }
@@ -2096,7 +1981,6 @@
       // Init
       renderModels();
       renderCompareTable();
-      updateFinanceCalc();
       initConfigurator();
     })();
   </script>
